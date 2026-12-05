@@ -182,9 +182,10 @@ footer{color:var(--muted);font-size:14px;padding:28px 0 40px;text-align:center}
 <section class="band" id="projects" style="padding-top:0">
   <div class="wrap">
     <h2>Projects</h2>
-    <p class="lead">Selected work across AI and business intelligence.</p>
+    <p class="lead">Selected work across AI, data engineering and business intelligence.</p>
     <div class="tabs" role="tablist" id="projTabs">
       <button class="tab" role="tab" data-p="ai" aria-selected="true">AI projects</button>
+      <button class="tab" role="tab" data-p="de" aria-selected="false">DE projects</button>
       <button class="tab" role="tab" data-p="bi" aria-selected="false">BI projects</button>
     </div>
     <div class="grid" id="projGrid"></div>
@@ -241,6 +242,10 @@ footer{color:var(--muted);font-size:14px;padding:28px 0 40px;text-align:center}
       {title: "Project 1", desc: "Short summary of your first AI project: the problem, what you built, and the result.", tags: ["LangGraph","MCP","RAG"], code: "", demo: ""},
       {title: "Project 2", desc: "Short summary of your second AI project: the problem, what you built, and the result.", tags: ["AWS Bedrock","Evals","Python"], code: "", demo: ""}
     ],
+    de: [
+      {title: "Project 1", desc: "Short summary of your first data engineering project: the data, the pipeline you built, and the result.", tags: ["Databricks Lakehouse","PySpark","Medallion Architecture"], code: "", demo: ""},
+      {title: "Project 2", desc: "Short summary of your second data engineering project: the data, the pipeline you built, and the result.", tags: ["AWS Data Engineering","Streaming","PySpark"], code: "", demo: ""}
+    ],
     bi: [
       {title: "Project 1", desc: "Short summary of your first BI project: the audience, the dashboards, and the impact.", tags: ["Power BI","SQL","Data modeling"], code: "", demo: ""},
       {title: "Project 2", desc: "Short summary of your second BI project: the audience, the dashboards, and the impact.", tags: ["MicroStrategy","Databricks","KPIs"], code: "", demo: ""}
@@ -265,7 +270,7 @@ footer{color:var(--muted);font-size:14px;padding:28px 0 40px;text-align:center}
   const showProj = p => {
     grid.innerHTML = projects[p].map(x => `
       <article class="card fade" tabindex="0">
-        <div class="top"><span class="kind">${p === "ai" ? "AI project" : "BI project"}</span>${x.code || x.demo ? "" : '<span class="soon">Coming soon</span>'}</div>
+        <div class="top"><span class="kind">${{ai: "AI project", de: "Data engineering project", bi: "BI project"}[p]}</span>${x.code || x.demo ? "" : '<span class="soon">Coming soon</span>'}</div>
         <h3>${esc(x.title)}</h3>
         <p>${esc(x.desc)}</p>
         <ul class="chips">${x.tags.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
