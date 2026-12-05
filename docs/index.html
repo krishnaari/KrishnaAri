@@ -239,7 +239,7 @@ footer{color:var(--muted);font-size:14px;padding:28px 0 40px;text-align:center}
   /* Edit these to fill in your projects. Set code/demo to a URL when ready. */
   const projects = {
     ai: [
-      {title: "Project 1", desc: "Short summary of your first AI project: the problem, what you built, and the result.", tags: ["LangGraph","MCP","RAG"], code: "", demo: ""},
+      {title: "Service Reliability Agent", desc: "AI agent for a telecom access network. It combines outages, service interruptions, trouble calls, field repair logs, node inventory and telemetry in one cloud database, ranks vulnerable nodes by customers at risk, recommends a fix or a node split, and gives technicians each node's history and the fixes that held for similar issues. Evals built from repair logs are tracked at node level.", tags: ["AWS Bedrock","LangChain","RAG","Evals","SQL"], code: "https://github.com/krishnaari/service-reliability-agent", demo: ""},
       {title: "Project 2", desc: "Short summary of your second AI project: the problem, what you built, and the result.", tags: ["AWS Bedrock","Evals","Python"], code: "", demo: ""}
     ],
     de: [
@@ -266,7 +266,7 @@ footer{color:var(--muted);font-size:14px;padding:28px 0 40px;text-align:center}
   showSkill(Object.keys(skills)[0]);
 
   const pTabs = document.getElementById("projTabs"), grid = document.getElementById("projGrid");
-  const link = (url, label) => url ? `<a href="${esc(url)}">${label} →</a>` : `<a aria-disabled="true">${label} · soon</a>`;
+  const link = (url, label, any) => url ? `<a href="${esc(url)}">${label} →</a>` : any ? "" : `<a aria-disabled="true">${label} · soon</a>`;
   const showProj = p => {
     grid.innerHTML = projects[p].map(x => `
       <article class="card fade" tabindex="0">
@@ -274,7 +274,7 @@ footer{color:var(--muted);font-size:14px;padding:28px 0 40px;text-align:center}
         <h3>${esc(x.title)}</h3>
         <p>${esc(x.desc)}</p>
         <ul class="chips">${x.tags.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
-        <div class="links">${link(x.code, "Code")}${link(x.demo, "Demo")}</div>
+        <div class="links">${link(x.code, "View code", x.code || x.demo)}${link(x.demo, "Demo", x.code || x.demo)}</div>
       </article>`).join("");
     pTabs.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", b.dataset.p === p));
   };
