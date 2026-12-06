@@ -12,7 +12,7 @@
 /* VOICE: calm, senior, credible. IDEA: an architect's spec sheet in blue.
    PICTURE: blueprint grid hero with a layered stack (Data > AI > Insight).
    COLOUR/TYPE: deep navy + cobalt + sky accent; Plus Jakarta Sans over Inter.
-   LAYOUT: sticky nav, hero, about, skills tabs, AI/BI project toggle, timeline, contact. */
+   LAYOUT: sticky nav, hero, about, skills tabs, AI/DE/BI project toggle, timeline, contact. */
 :root{
   color-scheme:light dark;
   --bg:light-dark(#f7f9fd,#0a1220);
@@ -270,7 +270,7 @@ footer{color:var(--muted);font-size:14px;padding:28px 0 40px;text-align:center}
   const showProj = p => {
     grid.innerHTML = projects[p].map(x => `
       <article class="card fade" tabindex="0">
-        <div class="top"><span class="kind">${{ai: "AI project", de: "Data engineering project", bi: "BI project"}[p]}</span>${x.code || x.demo ? "" : '<span class="soon">Coming soon</span>'}</div>
+        <div class="top"><span class="kind">${{ai: "AI Projects", de: "DE Projects", bi: "BI Projects"}[p]}</span>${x.code || x.demo ? "" : '<span class="soon">Coming soon</span>'}</div>
         <h3>${esc(x.title)}</h3>
         <p>${esc(x.desc)}</p>
         <ul class="chips">${x.tags.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
