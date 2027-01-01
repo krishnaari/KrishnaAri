@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-labelledby="ti de">
+<title id="ti">Subscriber 360 Lakehouse architecture</title>
+<desc id="de">CRM changes, network usage, invoices and plans flow through bronze, silver and gold Delta tables on Databricks to BI, customer success, ML and finance. Lakeflow Jobs orchestrates the run, rejected rows go to quarantine, and Unity Catalog governs every layer.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker></defs>
+<style>text{font-family:Inter,"Segoe UI",Helvetica,Arial,sans-serif;font-size:14px;fill:#0b1b33}.title{font-size:24px;font-weight:700}.h{font-size:17px;font-weight:700}.b{font-weight:600;font-size:14.5px}.s{font-size:12.5px;fill:#4f5f78}.w{fill:#fff;font-weight:600}.k{font-weight:600}.lw{fill:#fff;font-size:17px;font-weight:700}.sw{fill:#fff;font-size:12.5px}.m{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}.d{font-size:13.5px}</style>
+<rect width="1280" height="720" rx="18" fill="#fff"/>
+<text x="40" y="48" class="title">Subscriber 360 Lakehouse on Databricks</text>
+<text x="136" y="148" class="h" text-anchor="middle">Sources</text>
+<rect x="40" y="170" width="192" height="66" rx="10" fill="#fff" stroke="#cfdaee" />
+<text x="56" y="198" class="b">CRM changes</text>
+<text x="56" y="219" class="s">CDC events, JSON</text>
+<rect x="40" y="252" width="192" height="66" rx="10" fill="#fff" stroke="#cfdaee" />
+<text x="56" y="280" class="b">Network usage</text>
+<text x="56" y="301" class="s">event files, JSON</text>
+<rect x="40" y="334" width="192" height="66" rx="10" fill="#fff" stroke="#cfdaee" />
+<text x="56" y="362" class="b">Billing invoices</text>
+<text x="56" y="383" class="s">daily extracts, CSV</text>
+<rect x="40" y="416" width="192" height="66" rx="10" fill="#fff" stroke="#cfdaee" />
+<text x="56" y="444" class="b">Plan catalog</text>
+<text x="56" y="465" class="s">reference data, CSV</text>
+<text x="1144" y="148" class="h" text-anchor="middle">Consumers</text>
+<rect x="1048" y="170" width="192" height="66" rx="10" fill="#fff" stroke="#cfdaee" />
+<text x="1064" y="198" class="b">BI dashboards</text>
+<text x="1064" y="219" class="s">Databricks SQL, Power BI</text>
+<rect x="1048" y="252" width="192" height="66" rx="10" fill="#fff" stroke="#cfdaee" />
+<text x="1064" y="280" class="b">Customer success</text>
+<text x="1064" y="301" class="s">at-risk customer lists</text>
+<rect x="1048" y="334" width="192" height="66" rx="10" fill="#fff" stroke="#cfdaee" />
+<text x="1064" y="362" class="b">ML features</text>
+<text x="1064" y="383" class="s">churn and usage signals</text>
+<rect x="1048" y="416" width="192" height="66" rx="10" fill="#fff" stroke="#cfdaee" />
+<text x="1064" y="444" class="b">Finance</text>
+<text x="1064" y="465" class="s">invoices and overdue</text>
+<rect x="264" y="76" width="752" height="604" rx="16" fill="#eef4ff" stroke="#b9cdf5" />
+<text x="640" y="104" class="h" text-anchor="middle">Databricks Lakehouse</text>
+<rect x="284" y="120" width="712" height="36" rx="10" fill="#1d4ed8" />
+<text x="640" y="143" class="w" text-anchor="middle">Lakeflow Jobs  ·  serverless, hourly, deployed with Asset Bundles</text>
+<rect x="284" y="170" width="216" height="312" rx="12" fill="#fff" stroke="#cfdaee" />
+<path d="M284 182a12 12 0 0 1 12-12h192a12 12 0 0 1 12 12v42h-216z" fill="#b4692f"/>
+<text x="300" y="194" class="lw">Bronze</text>
+<text x="300" y="213" class="sw">Raw, as received</text>
+<rect x="298" y="236" width="188" height="29" rx="6" fill="#f3f6fc" stroke="#dfe6f2" />
+<text x="310" y="255" class="m">customer_cdc</text>
+<rect x="298" y="272" width="188" height="29" rx="6" fill="#f3f6fc" stroke="#dfe6f2" />
+<text x="310" y="291" class="m">usage</text>
+<rect x="298" y="308" width="188" height="29" rx="6" fill="#f3f6fc" stroke="#dfe6f2" />
+<text x="310" y="327" class="m">invoice</text>
+<rect x="298" y="344" width="188" height="29" rx="6" fill="#f3f6fc" stroke="#dfe6f2" />
+<text x="310" y="363" class="m">plan</text>
+<circle cx="304" cy="401" r="3" fill="#b4692f"/>
+<text x="316" y="406" class="d">Auto Loader ingestion</text>
+<circle cx="304" cy="427" r="3" fill="#b4692f"/>
+<text x="316" y="432" class="d">Schema rescue</text>
+<circle cx="304" cy="453" r="3" fill="#b4692f"/>
+<text x="316" y="458" class="d">File-level lineage</text>
+<rect x="532" y="170" width="216" height="312" rx="12" fill="#fff" stroke="#cfdaee" />
+<path d="M532 182a12 12 0 0 1 12-12h192a12 12 0 0 1 12 12v42h-216z" fill="#64748b"/>
+<text x="548" y="194" class="lw">Silver</text>
+<text x="548" y="213" class="sw">Typed and validated</text>
+<rect x="546" y="236" width="188" height="29" rx="6" fill="#f3f6fc" stroke="#dfe6f2" />
+<text x="558" y="255" class="m">customer (SCD2)</text>
+<rect x="546" y="272" width="188" height="29" rx="6" fill="#f3f6fc" stroke="#dfe6f2" />
+<text x="558" y="291" class="m">usage</text>
+<rect x="546" y="308" width="188" height="29" rx="6" fill="#f3f6fc" stroke="#dfe6f2" />
+<text x="558" y="327" class="m">invoice</text>
+<rect x="546" y="344" width="188" height="29" rx="6" fill="#f3f6fc" stroke="#dfe6f2" />
+<text x="558" y="363" class="m">plan</text>
+<circle cx="552" cy="401" r="3" fill="#64748b"/>
+<text x="564" y="406" class="d">Delta MERGE upserts</text>
+<circle cx="552" cy="427" r="3" fill="#64748b"/>
+<text x="564" y="432" class="d">CDC to SCD Type 2</text>
+<circle cx="552" cy="453" r="3" fill="#64748b"/>
+<text x="564" y="458" class="d">Quality expectations</text>
+<rect x="780" y="170" width="216" height="312" rx="12" fill="#fff" stroke="#cfdaee" />
+<path d="M780 182a12 12 0 0 1 12-12h192a12 12 0 0 1 12 12v42h-216z" fill="#b7860b"/>
+<text x="796" y="194" class="lw">Gold</text>
+<text x="796" y="213" class="sw">Ready for the business</text>
+<rect x="794" y="236" width="188" height="29" rx="6" fill="#f3f6fc" stroke="#dfe6f2" />
+<text x="806" y="255" class="m">dim_customer</text>
+<rect x="794" y="272" width="188" height="29" rx="6" fill="#f3f6fc" stroke="#dfe6f2" />
+<text x="806" y="291" class="m">fct_usage_daily</text>
+<rect x="794" y="308" width="188" height="29" rx="6" fill="#f3f6fc" stroke="#dfe6f2" />
+<text x="806" y="327" class="m">fct_invoice</text>
+<rect x="794" y="344" width="188" height="29" rx="6" fill="#f3f6fc" stroke="#dfe6f2" />
+<text x="806" y="363" class="m">customer_360</text>
+<circle cx="800" cy="401" r="3" fill="#b7860b"/>
+<text x="812" y="406" class="d">Star schema</text>
+<circle cx="800" cy="427" r="3" fill="#b7860b"/>
+<text x="812" y="432" class="d">Point-in-time joins</text>
+<circle cx="800" cy="453" r="3" fill="#b7860b"/>
+<text x="812" y="458" class="d">Incremental rebuilds</text>
+<path d="M232 326L278 326" stroke="#1d4ed8" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<path d="M1002 326L1042 326" stroke="#1d4ed8" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<path d="M500 326L526 326" stroke="#1d4ed8" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<path d="M748 326L774 326" stroke="#1d4ed8" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<path d="M640 482L640 508" stroke="#1d4ed8" stroke-width="2.5" fill="none" marker-end="url(#a)" stroke-dasharray="6 5"/>
+<rect x="284" y="514" width="464" height="44" rx="10" fill="#fff5f5" stroke="#e5a3a3" />
+<text x="516" y="533" class="b" text-anchor="middle">Quality control</text>
+<text x="516" y="550" class="s" text-anchor="middle">quarantined rows with the rules they failed, and a log of every rule</text>
+<rect x="780" y="514" width="216" height="44" rx="10" fill="#fff" stroke="#cfdaee" />
+<text x="888" y="533" class="b" text-anchor="middle">Secure views</text>
+<text x="888" y="550" class="s" text-anchor="middle">row filters, masked PII</text>
+<path d="M888 482L888 508" stroke="#1d4ed8" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<rect x="284" y="576" width="712" height="36" rx="10" fill="#dbe7ff" stroke="#b9cdf5" />
+<text x="640" y="599" class="k" text-anchor="middle">Delta Lake  ·  ACID transactions, time travel, constraints, liquid clustering</text>
+<rect x="284" y="624" width="712" height="36" rx="10" fill="#0b2545" />
+<text x="640" y="647" class="w" text-anchor="middle">Unity Catalog  ·  access control, lineage, audit, PII tags</text>
+</svg>
