@@ -93,6 +93,13 @@ nav .wrap{display:flex;align-items:center;gap:20px;height:62px}
 .card p{color:var(--muted);margin:0}
 .card .links{display:flex;gap:16px;margin-top:auto;padding-top:6px;font-weight:600;font-size:15px}
 .card .links a[aria-disabled=true]{color:var(--muted);pointer-events:none;text-decoration:none}
+.card .links button{font:inherit;color:var(--blue2);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+#arch{width:min(1240px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);padding:0;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink)}
+#arch::backdrop{background:rgb(11 27 51/.6)}
+#arch header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 20px;border-bottom:1px solid var(--line)}
+#archClose{flex:none}
+#arch .scroll{overflow-x:auto;background:#fff;border-radius:0 0 16px 16px}
+#arch img{display:block;width:100%;min-width:900px;height:auto}
 .fade{animation:fade .35s ease}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
@@ -223,6 +230,11 @@ footer{color:var(--muted);font-size:14px;padding:28px 0 40px;text-align:center}
 </section>
 </main>
 
+<dialog id="arch" aria-labelledby="archTitle">
+  <header><h3 id="archTitle">Architecture</h3><button class="tab" type="button" id="archClose">Close</button></header>
+  <div class="scroll" tabindex="0"><img id="archImg" alt=""></div>
+</dialog>
+
 <footer>© 2026 Krishna Ari · Databricks Certified Data Engineer Associate · AWS Certified AI Practitioner</footer>
 
 <script>
@@ -235,7 +247,7 @@ footer{color:var(--muted);font-size:14px;padding:28px 0 40px;text-align:center}
     "Business Intelligence": {d: "Dashboards and BI platforms that the business relies on.", t: ["Power BI","MicroStrategy"]}
   };
 
-  /* Edit these to fill in your projects. Set code/demo to a URL when ready. */
+  /* Edit these to fill in your projects. Set code/demo to a URL when ready; diagram is an optional image. */
   const projects = {
     ai: [
       {title: "Service Reliability Agent", desc: "AI agent for a telecom access network. It combines outages, service interruptions, trouble calls, field repair logs, node inventory and telemetry in one cloud database, ranks vulnerable nodes by customers at risk, recommends a fix or a node split, and gives technicians each node's history and the fixes that held for similar issues. Evals built from repair logs are tracked at node level.", tags: ["AWS Bedrock","LangChain","RAG","Evals","SQL"], code: "https://github.com/krishnaari/service-reliability-agent", demo: ""},
@@ -245,7 +257,8 @@ footer{color:var(--muted);font-size:14px;padding:28px 0 40px;text-align:center}
     de: [
       {title: "Service Reliability Data Pipeline", desc: "Medallion lakehouse pipeline behind the Service Reliability Agent. It builds an SCD Type 2 network inventory from monthly snapshots, streams node telemetry into hourly event-time windows with a watermark, collapses NOC outage change events, and flattens nested repair tickets. Gold delivers daily node health, 60-day rolling features, vulnerability scores, SAIDI / SAIFI and eval labels from repair logs, published to a cloud database in one reconciled transaction.", tags: ["PySpark","Medallion Architecture","Streaming","SCD2","Airflow"], code: "https://github.com/krishnaari/service-reliability-de", demo: ""},
       {title: "Market Expansion Data Pipeline", desc: "Medallion lakehouse pipeline behind the Market Expansion Agent. It lands location-level fabric, FCC broadband and footprint drops in bronze, enforces a data quality contract with quarantine in silver, indexes every location to H3, and builds ranked planning areas in gold. Construction events stream in with latest-wins upserts, Airflow orchestrates the runs, and gold is published to a cloud database in one reconciled transaction.", tags: ["PySpark","Medallion Architecture","Streaming","Data Quality","Airflow"], code: "https://github.com/krishnaari/market-expansion-de", demo: ""},
-      {title: "Data Quality Agent for Pipelines", desc: "AWS Bedrock agent that reads source-to-target mapping documents (Excel, Markdown or CSV), compiles each transformation rule to SQL and builds a validation model in the cloud database. It reconciles every load with its source by business date on row counts, key completeness, sums of key metrics and distinct attribute counts, marks each table complete, incomplete, duplicated or inaccurate, and drills into failures to report the root cause, fix and owner. Runs as an Airflow gate before publish.", tags: ["AWS Bedrock","LangChain","Data Quality","Reconciliation","Airflow"], code: "https://github.com/krishnaari/data-quality-de", demo: ""}
+      {title: "Data Quality Agent for Pipelines", desc: "AWS Bedrock agent that reads source-to-target mapping documents (Excel, Markdown or CSV), compiles each transformation rule to SQL and builds a validation model in the cloud database. It reconciles every load with its source by business date on row counts, key completeness, sums of key metrics and distinct attribute counts, marks each table complete, incomplete, duplicated or inaccurate, and drills into failures to report the root cause, fix and owner. Runs as an Airflow gate before publish.", tags: ["AWS Bedrock","LangChain","Data Quality","Reconciliation","Airflow"], code: "https://github.com/krishnaari/data-quality-de", demo: ""},
+      {title: "Subscriber 360 Lakehouse on Databricks", desc: "Governed Databricks lakehouse that brings customer, network usage and billing feeds into one trusted view of every subscriber. Auto Loader lands raw files in bronze, silver applies quality rules and turns change events into SCD Type 2 history with Delta MERGE, and gold serves a star schema and a customer 360 table. Late changes correct history, Unity Catalog controls row access and masks personal data, and Asset Bundles deploy it as serverless jobs.", tags: ["Databricks","Delta Lake","Unity Catalog","PySpark","Medallion Architecture","Asset Bundles"], code: "https://github.com/krishnaari/Databricks-Lakehouse-Architecture-de", demo: "", diagram: "databricks-lakehouse.svg", alt: "Sources flow through bronze, silver and gold Delta tables on Databricks to BI, customer success, ML and finance. Lakeflow Jobs orchestrates the run and Unity Catalog governs every layer."}
     ]
   };
 
@@ -271,12 +284,21 @@ footer{color:var(--muted);font-size:14px;padding:28px 0 40px;text-align:center}
         <h3>${esc(x.title)}</h3>
         <p>${esc(x.desc)}</p>
         <ul class="chips">${x.tags.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
-        <div class="links">${link(x.code, "View code", x.code || x.demo)}${link(x.demo, "Demo", x.code || x.demo)}</div>
+        <div class="links">${x.diagram ? `<button type="button" data-d="${esc(x.diagram)}" data-alt="${esc(x.alt)}">View architecture</button>` : ""}${link(x.code, "View code", x.code || x.demo)}${link(x.demo, "Demo", x.code || x.demo)}</div>
       </article>`).join("");
     pTabs.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", b.dataset.p === p));
   };
   pTabs.addEventListener("click", e => { const b = e.target.closest(".tab"); if (b) showProj(b.dataset.p); });
   showProj("ai");
+
+  // Architecture diagram viewer. Escape, the Close button or a click outside closes it.
+  const arch = document.getElementById("arch"), archImg = document.getElementById("archImg");
+  grid.addEventListener("click", e => {
+    const b = e.target.closest("[data-d]"); if (!b) return;
+    archImg.src = b.dataset.d; archImg.alt = b.dataset.alt;
+    arch.showModal();
+  });
+  arch.addEventListener("click", e => { if (e.target === arch || e.target.id === "archClose") arch.close(); });
 
   // Count-up stats when the About section comes into view.
   const fmt = n => n.toLocaleString("en-US");
