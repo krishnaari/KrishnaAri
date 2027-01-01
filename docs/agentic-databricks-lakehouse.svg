@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 836" role="img" aria-labelledby="ti de">
+<title id="ti">Agentic Databricks Lakehouse Architecture Agent</title>
+<desc id="de">A plain-language request goes through four LangChain sub-agents: planner, code generator, code reviewer and executor. Code gates check each step and findings go back to the code generator. The executor builds only in staging. After a person approves, a separate release job publishes the new table to silver or gold.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker><marker id="b" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b45309"/></marker></defs>
+<style>text{font-family:Inter,"Segoe UI",Helvetica,Arial,sans-serif;font-size:14px;fill:#0b1b33}.title{font-size:24px;font-weight:700}.h{font-size:17px;font-weight:700}.b{font-weight:600;font-size:14.5px}.s{font-size:12.5px;fill:#4f5f78}.w{fill:#fff;font-weight:600}.k{font-weight:600}.lw{fill:#fff;font-size:15.5px;font-weight:700}.sw{fill:#fff;font-size:12px}.m{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px}.d{font-size:13px}</style>
+<rect width="1280" height="836" rx="18" fill="#fff"/>
+<text x="40" y="46" class="title">Agentic Databricks Lakehouse Architecture Agent</text>
+<text x="128" y="150" class="h" text-anchor="middle">Requests</text>
+<rect x="40" y="168" width="176" height="58" rx="10" fill="#fff" stroke="#cfdaee" />
+<text x="54" y="193" class="b">Sales</text>
+<text x="54" y="212" class="s">who will outgrow a plan?</text>
+<rect x="40" y="236" width="176" height="58" rx="10" fill="#fff" stroke="#cfdaee" />
+<text x="54" y="261" class="b">Finance</text>
+<text x="54" y="280" class="s">revenue by region</text>
+<rect x="40" y="304" width="176" height="58" rx="10" fill="#fff" stroke="#cfdaee" />
+<text x="54" y="329" class="b">Product</text>
+<text x="54" y="348" class="s">plan upgrades over time</text>
+<path d="M216 265L238 265" stroke="#1d4ed8" stroke-width="2.5" fill="none" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="244" y="76" width="784" height="402" rx="16" fill="#eef4ff" stroke="#b9cdf5" />
+<text x="636" y="106" class="h" text-anchor="middle">LangChain sub-agents in a LangGraph workflow</text>
+<rect x="260" y="118" width="752" height="34" rx="10" fill="#1d4ed8" />
+<text x="636" y="140" class="w" text-anchor="middle">Databricks Model Serving  ·  chat model with tool calling</text>
+<rect x="260" y="168" width="173" height="196" rx="12" fill="#fff" stroke="#cfdaee" />
+<path d="M260 180a12 12 0 0 1 12-12h149a12 12 0 0 1 12 12v28h-173z" fill="#1e40af"/>
+<text x="274" y="194" class="lw">1 · Planner</text>
+<circle cx="278" cy="231" r="3" fill="#1e40af"/>
+<text x="289" y="236" class="d">Profiles the tables</text>
+<circle cx="278" cy="258" r="3" fill="#1e40af"/>
+<text x="289" y="263" class="d">Writes the contract</text>
+<circle cx="278" cy="285" r="3" fill="#1e40af"/>
+<text x="289" y="290" class="d">Defines the checks</text>
+<rect x="272" y="316" width="149" height="34" rx="8" fill="#e9f7ef" stroke="#8fceaa" />
+<text x="346.5" y="338" class="b" text-anchor="middle" style="fill:#14532d">Plan gate</text>
+<rect x="453" y="168" width="173" height="196" rx="12" fill="#fff" stroke="#cfdaee" />
+<path d="M453 180a12 12 0 0 1 12-12h149a12 12 0 0 1 12 12v28h-173z" fill="#1e40af"/>
+<text x="467" y="194" class="lw">2 · Code Generator</text>
+<circle cx="471" cy="231" r="3" fill="#1e40af"/>
+<text x="482" y="236" class="d">Writes one SELECT</text>
+<circle cx="471" cy="258" r="3" fill="#1e40af"/>
+<text x="482" y="263" class="d">Follows the contract</text>
+<circle cx="471" cy="285" r="3" fill="#1e40af"/>
+<text x="482" y="290" class="d">Fixes the findings</text>
+<rect x="465" y="316" width="149" height="34" rx="8" fill="#e9f7ef" stroke="#8fceaa" />
+<text x="539.5" y="338" class="b" text-anchor="middle" style="fill:#14532d">Self-check</text>
+<rect x="646" y="168" width="173" height="196" rx="12" fill="#fff" stroke="#cfdaee" />
+<path d="M646 180a12 12 0 0 1 12-12h149a12 12 0 0 1 12 12v28h-173z" fill="#1e40af"/>
+<text x="660" y="194" class="lw">3 · Code Reviewer</text>
+<circle cx="664" cy="231" r="3" fill="#1e40af"/>
+<text x="675" y="236" class="d">Policy and types first</text>
+<circle cx="664" cy="258" r="3" fill="#1e40af"/>
+<text x="675" y="263" class="d">Then the logic</text>
+<circle cx="664" cy="285" r="3" fill="#1e40af"/>
+<text x="675" y="290" class="d">Starts with no history</text>
+<rect x="658" y="316" width="149" height="34" rx="8" fill="#e9f7ef" stroke="#8fceaa" />
+<text x="732.5" y="338" class="b" text-anchor="middle" style="fill:#14532d">Policy gate</text>
+<rect x="839" y="168" width="173" height="196" rx="12" fill="#fff" stroke="#cfdaee" />
+<path d="M839 180a12 12 0 0 1 12-12h149a12 12 0 0 1 12 12v28h-173z" fill="#1e40af"/>
+<text x="853" y="194" class="lw">4 · Executor</text>
+<circle cx="857" cy="231" r="3" fill="#1e40af"/>
+<text x="868" y="236" class="d">Builds in staging</text>
+<circle cx="857" cy="258" r="3" fill="#1e40af"/>
+<text x="868" y="263" class="d">Runs every check</text>
+<circle cx="857" cy="285" r="3" fill="#1e40af"/>
+<text x="868" y="290" class="d">Explains failures</text>
+<rect x="851" y="316" width="149" height="34" rx="8" fill="#e9f7ef" stroke="#8fceaa" />
+<text x="925.5" y="338" class="b" text-anchor="middle" style="fill:#14532d">Data checks</text>
+<path d="M433 265L447 265" stroke="#1d4ed8" stroke-width="2.5" fill="none" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M626 265L640 265" stroke="#1d4ed8" stroke-width="2.5" fill="none" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M819 265L833 265" stroke="#1d4ed8" stroke-width="2.5" fill="none" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M716 364L716 392L568 392L568 371" stroke="#b45309" stroke-width="2.5" fill="none" stroke-linejoin="round" marker-end="url(#b)" stroke-dasharray="6 5"/>
+<path d="M879 364L879 420L513 420L513 371" stroke="#b45309" stroke-width="2.5" fill="none" stroke-linejoin="round" marker-end="url(#b)" stroke-dasharray="6 5"/>
+<text x="636" y="453" class="d" text-anchor="middle" style="fill:#b45309">Findings go back to the code generator. After 3 drafts a person takes over.</text>
+<text x="1148" y="150" class="h" text-anchor="middle">Release</text>
+<rect x="1056" y="168" width="184" height="92" rx="10" fill="#fff7e6" stroke="#e7b65c" />
+<text x="1148" y="194" class="b" text-anchor="middle">Human approval</text>
+<text x="1148" y="216" class="s" text-anchor="middle">contract, query and</text>
+<text x="1148" y="234" class="s" text-anchor="middle">test results on one page</text>
+<rect x="1056" y="296" width="184" height="92" rx="10" fill="#fff" stroke="#cfdaee" />
+<text x="1148" y="322" class="b" text-anchor="middle">Release job</text>
+<text x="1148" y="344" class="s" text-anchor="middle">rebuild, test, swap in</text>
+<text x="1148" y="362" class="s" text-anchor="middle">hourly refresh, no model</text>
+<path d="M1012 214L1050 214" stroke="#1d4ed8" stroke-width="2.5" fill="none" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M1148 260L1148 290" stroke="#1d4ed8" stroke-width="2.5" fill="none" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="40" y="520" width="1200" height="186" rx="16" fill="#f7f9fd" stroke="#cfdaee" />
+<text x="60" y="548" class="h">Subscriber 360 Lakehouse</text>
+<rect x="60" y="564" width="140" height="126" rx="10" fill="#fff" stroke="#cfdaee" />
+<path d="M60 574a10 10 0 0 1 10-10h120a10 10 0 0 1 10 10v36h-140z" fill="#b4692f"/>
+<text x="72" y="583" class="lw">Bronze</text>
+<text x="72" y="601" class="sw">No agent access</text>
+<text x="72" y="632" class="m">customer_cdc</text>
+<text x="72" y="653" class="m">usage, invoice</text>
+<text x="72" y="674" class="m">plan</text>
+<rect x="228" y="564" width="164" height="126" rx="10" fill="#fff" stroke="#cfdaee" />
+<path d="M228 574a10 10 0 0 1 10-10h144a10 10 0 0 1 10 10v36h-164z" fill="#64748b"/>
+<text x="240" y="583" class="lw">Silver</text>
+<text x="240" y="601" class="sw">Clean</text>
+<text x="240" y="632" class="m">customer (SCD2)</text>
+<text x="240" y="653" class="m">usage, invoice</text>
+<text x="240" y="674" class="m">plan</text>
+<rect x="420" y="564" width="176" height="126" rx="10" fill="#fff" stroke="#cfdaee" />
+<path d="M420 574a10 10 0 0 1 10-10h156a10 10 0 0 1 10 10v36h-176z" fill="#b7860b"/>
+<text x="432" y="583" class="lw">Gold</text>
+<text x="432" y="601" class="sw">Business</text>
+<text x="432" y="632" class="m">customer_360</text>
+<text x="432" y="653" class="m">fct_invoice</text>
+<text x="432" y="674" class="m">dim_customer</text>
+<rect x="624" y="564" width="146" height="126" rx="10" fill="#fff" stroke="#cfdaee" />
+<path d="M624 574a10 10 0 0 1 10-10h126a10 10 0 0 1 10 10v36h-146z" fill="#475569"/>
+<text x="636" y="583" class="lw">Agent log</text>
+<text x="636" y="601" class="sw">Append-only</text>
+<text x="636" y="632" class="m">run</text>
+<text x="636" y="653" class="m">step</text>
+<text x="636" y="674" class="m">decision</text>
+<rect x="798" y="564" width="214" height="126" rx="10" fill="#fff" stroke="#cfdaee" />
+<path d="M798 574a10 10 0 0 1 10-10h194a10 10 0 0 1 10 10v36h-214z" fill="#0f766e"/>
+<text x="810" y="583" class="lw">Staging</text>
+<text x="810" y="601" class="sw">The only schema agents build in</text>
+<text x="810" y="632" class="m">one table per run</text>
+<text x="810" y="653" class="m">tested, then dropped</text>
+<text x="810" y="674" class="m">after the decision</text>
+<rect x="1040" y="564" width="180" height="126" rx="10" fill="#fff" stroke="#cfdaee" />
+<path d="M1040 574a10 10 0 0 1 10-10h160a10 10 0 0 1 10 10v36h-180z" fill="#15803d"/>
+<text x="1052" y="583" class="lw">New tables</text>
+<text x="1052" y="601" class="sw">Tested and approved</text>
+<text x="1052" y="632" class="m">plan_change</text>
+<text x="1052" y="653" class="m">upgrade_candidates</text>
+<text x="1052" y="674" class="m">revenue_by_region</text>
+<path d="M200 627L222 627" stroke="#1d4ed8" stroke-width="2.5" fill="none" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M392 627L414 627" stroke="#1d4ed8" stroke-width="2.5" fill="none" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M310 564L310 485" stroke="#1d4ed8" stroke-width="2.5" fill="none" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M508 564L508 485" stroke="#1d4ed8" stroke-width="2.5" fill="none" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="409" y="505" class="s" text-anchor="middle">read only</text>
+<path d="M697 478L697 558" stroke="#1d4ed8" stroke-width="2.5" fill="none" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="707" y="505" class="s">every step</text>
+<path d="M959 364L959 558" stroke="#1d4ed8" stroke-width="2.5" fill="none" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="969" y="505" class="s">build, test</text>
+<path d="M1148 388L1148 558" stroke="#1d4ed8" stroke-width="2.5" fill="none" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="1158" y="505" class="s">one commit</text>
+<rect x="40" y="722" width="1200" height="36" rx="10" fill="#dbe7ff" stroke="#b9cdf5" />
+<text x="640" y="745" class="k" text-anchor="middle">Lakeflow Jobs run it  ·  Asset Bundles deploy it  ·  MLflow traces every model and tool call</text>
+<rect x="40" y="770" width="1200" height="36" rx="10" fill="#0b2545" />
+<text x="640" y="793" class="w" text-anchor="middle">Unity Catalog  ·  agents read silver and gold, write only staging and logs  ·  releases use a second identity</text>
+</svg>
